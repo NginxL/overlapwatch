@@ -117,7 +117,7 @@ overlapwatch does one job: tell parallel agents in git worktrees that they are a
 
 ## Related
 
-[gatepost](https://github.com/ahmedeidmansy/gatepost) is a sibling tool by the same author. It turns one permission policy into the native config of Claude Code, Cursor CLI, Codex CLI and Gemini CLI. overlapwatch warns about agents colliding; gatepost limits what each agent may do.
+[agent-fence-permits](https://github.com/ahmedeidmansy/agent-fence-permits) is a sibling tool by the same author. It turns one permission policy into the native config of Claude Code, Cursor CLI, Codex CLI and Gemini CLI. overlapwatch warns about agents colliding; gatepost limits what each agent may do.
 
 ## Tests
 
