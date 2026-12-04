@@ -1,5 +1,9 @@
 # overlapwatch
 
+![demo](docs/demo.gif)
+
+*Real output of `overlapwatch` on a throwaway repo with two worktrees, replayed as an animation (the typing is simulated, the output is not). Reproduce it with `bash demo.sh`.*
+
 Early warning when several coding agents, each in its own git worktree, start editing the same code.
 
 You run Claude Code, Codex and friends in parallel worktrees. Worktrees stop agents from overwriting each other's files. They do nothing to stop two agents rewriting the same function. You find out at merge time, after both agents are done. `overlapwatch` tells you (and optionally the agents) while they are still working.
@@ -110,6 +114,10 @@ overlapwatch does one job: tell parallel agents in git worktrees that they are a
 - Symbols outside Python are found by patterns, not parsers. Nested or unusual definitions can be missed or merged.
 - The base is the branch you give with `--base`, otherwise `origin/HEAD`, `main` or `master`. Worktrees with other bases (stacked branches) are compared against that one base.
 - Polling in `watch`, not file events.
+
+## Related
+
+[gatepost](https://github.com/ahmedeidmansy/gatepost) is a sibling tool by the same author. It turns one permission policy into the native config of Claude Code, Cursor CLI, Codex CLI and Gemini CLI. overlapwatch warns about agents colliding; gatepost limits what each agent may do.
 
 ## Tests
 
