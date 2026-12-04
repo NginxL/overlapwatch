@@ -119,7 +119,7 @@ python3 -m unittest discover -s tests -t .
 
 ## Demo
 
-`./demo.sh` builds a temporary repo with three worktrees and shows a collision appear.
+`bash demo.sh` builds a temporary repo with three worktrees and shows a collision appear.
 
 ## Licence
 
