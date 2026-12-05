@@ -19,9 +19,20 @@ _PATTERNS = {
              r"[\w<>\[\],.? ]+\s+([A-Za-z_]\w*)\s*\([^;]*\)\s*(?:throws [\w., ]+)?\s*\{?\s*$",
              r"^\s*(?:public\s+|final\s+|abstract\s+)*(?:class|interface|enum|record)\s+([A-Za-z_]\w*)"],
     "rb": [r"^\s*def\s+(?:self\.)?([A-Za-z_]\w*[?!=]?)", r"^\s*(?:class|module)\s+([A-Z]\w*)"],
+    "cs": [r"^\s*(?!(?:return|throw|if|for|while|switch|catch|using|lock)\b)"
+           r"(?:(?:public|private|protected|internal|static|readonly|virtual|override|abstract|sealed|"
+           r"async|extern|unsafe|new|partial|required)\s+)*"
+           r"[\w<>\[\],.?]+\s+([A-Za-z_]\w*)\s*\([^;]*\)"],
+    "php": [r"^\s*(?:(?:public|private|protected|static|final|abstract)\s+)*"
+            r"function\s+&?([A-Za-z_]\w*)\s*\("],
+    "swift": [r"^\s*(?:@\w+(?:\([^)]*\))?\s*)*"
+              r"(?:(?:public|private|fileprivate|internal|open|static|class|final|override|mutating|"
+              r"nonmutating|async|throws|rethrows|convenience|required)\s+)*"
+              r"func\s+([A-Za-z_]\w*)\s*(?:<[^>]+>)?\s*\("],
 }
 _EXT = {".js": "js", ".jsx": "js", ".ts": "js", ".tsx": "js", ".mjs": "js", ".cjs": "js",
-        ".go": "go", ".rs": "rs", ".java": "java", ".kt": "java", ".rb": "rb"}
+        ".go": "go", ".rs": "rs", ".java": "java", ".kt": "java", ".rb": "rb",
+        ".cs": "cs", ".php": "php", ".swift": "swift"}
 
 
 def _ext(path):

@@ -40,7 +40,7 @@ Zero dependencies. Python 3.8+ and git 2.30+. Read-only: it never writes to your
 | medium | `shared-lockfile`, `shared-config` | both touch a lockfile, package.json, pyproject.toml, .env, Dockerfile, ... |
 | info | `same-file` | same file, different places. Usually merges fine |
 
-Symbols: real `ast` for Python. Line patterns for TypeScript/JavaScript, Go, Rust, Java/Kotlin and Ruby (a symbol runs until the next definition, so this is a heuristic). Other file types get line and file level checks only. `dependent-edit` is a word match on identifiers, so it can be wrong in both directions.
+Symbols: real `ast` for Python. Line patterns for TypeScript/JavaScript, Go, Rust, Java/Kotlin, Ruby, C#, PHP and Swift (a symbol runs until the next definition, so this is a heuristic). Other file types get line and file level checks only. `dependent-edit` is a word match on identifiers, so it can be wrong in both directions.
 
 ## Commands
 

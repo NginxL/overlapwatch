@@ -63,6 +63,16 @@ class Repo(unittest.TestCase):
     def kinds(self, **kw):
         return {(f.kind, f.path) for f in self.findings(**kw)}
 
+    def assert_same_symbol(self, filename, base, left, right, old="return x + 1"):
+        self.write(self.main, filename, base)
+        sh(self.main, "git", "add", filename)
+        sh(self.main, "git", "commit", "-qm", f"add {filename}")
+        a, b = self.wt("a-" + filename.replace(".", "-")), self.wt("b-" + filename.replace(".", "-"))
+        self.assertIn(old, base)
+        self.write(a, filename, base.replace(old, left))
+        self.write(b, filename, base.replace(old, right))
+        self.assertIn(("same-symbol", filename), self.kinds())
+
 
 class TestSymbols(unittest.TestCase):
     def test_python_ast(self):
@@ -94,6 +104,18 @@ class TestScan(Repo):
         self.write(b, "app.py", PY.replace("def alpha(x):\n    return x + 1", "def alpha(x):\n    return x + 1  # note\n    # more"))
         k = self.kinds()
         self.assertIn(("same-symbol", "app.py"), k)
+
+    def test_csharp_same_function(self):
+        base = "public class Calculator {\n    public int Add(int x) {\n        return x + 1;\n    }\n}\n"
+        self.assert_same_symbol("Calculator.cs", base, "return x + 2;", "return x + 3;")
+
+    def test_php_same_function(self):
+        base = "<?php\nclass Calculator {\n    public function add($x) {\n        return $x + 1;\n    }\n}\n"
+        self.assert_same_symbol("calculator.php", base, "return $x + 2;", "return $x + 3;", old="return $x + 1;")
+
+    def test_swift_same_function(self):
+        base = "struct Calculator {\n    func add(_ x: Int) -> Int {\n        return x + 1\n    }\n}\n"
+        self.assert_same_symbol("Calculator.swift", base, "return x + 2", "return x + 3")
 
     def test_same_file_different_functions_is_info_only(self):
         a, b = self.wt("a"), self.wt("b")
